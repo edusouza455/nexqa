@@ -1,9 +1,18 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 
-// Link oficial de conversão via WhatsApp
+// Links oficiais de conversão via WhatsApp
+const whatsappBase = 'https://wa.me/559581153371?text='
 const whatsappUrl =
-  'https://wa.me/559581153371?text=Ol%C3%A1%2C%20gostaria%20de%20entender%20como%20a%20NexQA%20pode%20ajudar%20minha%20engenharia%20a%20reduzir%20custos%20e%20bugs.'
+  whatsappBase +
+  encodeURIComponent(
+    'Olá! Quero entender como a NexQA pode proteger os fluxos críticos do nosso produto.'
+  )
+const raioXUrl =
+  whatsappBase +
+  encodeURIComponent(
+    'Olá! Quero solicitar o Raio-X gratuito de 1 fluxo crítico. Nosso produto é: '
+  )
 
 const contactEmail = 'contato@nexqa.tech'
 const linkedinUrl = 'https://www.linkedin.com/company/nexqa'
@@ -15,76 +24,128 @@ const isScrolled = ref(false)
 const emailCopied = ref(false)
 
 const navLinks = [
-  { label: 'A Caixa Preta', href: '#caixa-preta' },
+  { label: 'Para quem é', href: '#para-quem' },
+  { label: 'Como funciona', href: '#caixa-preta' },
   { label: 'Serviços', href: '#servicos' },
+  { label: 'Raio-X grátis', href: '#raio-x' },
   { label: 'Contato', href: '#contato' },
 ]
 
-// Seção 2: Características da Caixa Preta (Textos exatos solicitados)
-const blackBoxFeatures = [
+// Seção: Para quem é (ICP + dor de cada perfil)
+const audiences = [
   {
-    title: 'Execução Local ou On-Premise',
-    description:
-      'Pare de queimar seu orçamento com minutos de GitHub Actions/GitLab CI.',
-    badge: '0$/min Cloud Runners',
-    icon: 'server',
+    title: 'Software Houses e Fábricas',
+    pain: 'Vários projetos em paralelo, nenhum QA dedicado e bug encontrado pelo cliente na homologação.',
+    gain: 'Entregas com qualidade comprovada, sem contratar QA CLT para cada projeto.',
+    icon: 'layers',
   },
   {
-    title: 'Relatórios Visuais (Allure)',
-    description: 'Visibilidade total dos testes aprovados e falhos.',
-    badge: 'Allure Report Integrado',
+    title: 'Startups SaaS B2B',
+    pain: 'De 5 a 25 devs testando o próprio código antes do deploy, sem critérios de aceite claros.',
+    gain: 'Releases com confiança e histórias refinadas antes de virar código.',
     icon: 'chart',
   },
   {
-    title: 'Pronto para Escalar',
-    description:
-      'Entregamos a arquitetura pronta para o seu time rodar sem dores de cabeça com dependências.',
-    badge: 'Docker + Playwright',
-    icon: 'layers',
+    title: 'E-commerce, Agendamento e Delivery',
+    pain: 'Checkout, pagamento ou agenda quebrados significam venda perdida na mesma hora.',
+    gain: 'Os fluxos que dão dinheiro verificados a cada release, antes do cliente perceber.',
+    icon: 'server',
   },
 ]
 
-// Seção 3: Cards de Oferta (Textos exatos solicitados)
+// Seção: Como funciona (a "Caixa Preta" — resultado primeiro, tecnologia como apoio)
+const blackBoxFeatures = [
+  {
+    title: 'Fluxos críticos cobertos',
+    description:
+      'Mapeamos o que dá dinheiro no seu produto (login, cadastro, checkout, pagamento, agendamento) e automatizamos esses caminhos como um usuário real faria.',
+    badge: 'Testes E2E',
+    icon: 'layers',
+  },
+  {
+    title: 'Relatório que o PO entende',
+    description:
+      'Cada execução gera um relatório visual com o que passou, o que quebrou, onde e com evidência (screenshot e vídeo). Sem precisar abrir código.',
+    badge: 'Relatório visual',
+    icon: 'chart',
+  },
+  {
+    title: 'Roda na sua estrutura',
+    description:
+      'Entregamos tudo pronto para rodar com um comando na sua máquina, servidor ou pipeline. Sem dependências para configurar e sem custo extra de CI na nuvem.',
+    badge: 'Plug & Play',
+    icon: 'server',
+  },
+]
+
+// Seção: Como funciona — etapas da jornada
+const steps = [
+  {
+    number: '01',
+    title: 'Raio-X ou QA Audit',
+    description: 'Entendemos o produto e apontamos onde estão os riscos que mais custam.',
+  },
+  {
+    number: '02',
+    title: 'Setup da Caixa Preta',
+    description: 'Automatizamos os fluxos críticos e entregamos a suíte rodando na sua estrutura.',
+  },
+  {
+    number: '03',
+    title: 'Acompanhamento mensal',
+    description: 'Mantemos os testes, cobrimos funcionalidades novas e reportamos a cada release.',
+  },
+]
+
+// Seção: Serviços
 const services = [
   {
-    tag: 'Diagnóstico & Prevenção',
+    tag: 'Diagnóstico',
     title: 'QA Audit',
     description:
-      'Auditoria técnica intensiva e testes exploratórios pré-lançamento para mapeamento e prevenção de bugs críticos.',
+      'Auditoria e testes exploratórios para descobrir, antes do lançamento, os bugs e riscos que mais custam ao seu negócio.',
     highlights: [
-      'Mapeamento de fluxos críticos de negócio',
+      'Mapeamento dos fluxos críticos do negócio',
       'Testes exploratórios pré-release',
-      'Relatório executivo de vulnerabilidades e riscos',
+      'Relatório executivo com riscos priorizados',
     ],
     featured: false,
     icon: 'shield',
   },
   {
-    tag: 'Arquitetura Chave na Mão',
+    tag: 'Implantação',
     title: 'Setup Caixa Preta',
     description:
-      'Criação da arquitetura de automação completa (Docker + Playwright) entregue pronta para rodar na sua infraestrutura.',
+      'Automação dos seus fluxos críticos, entregue pronta para rodar com um comando na sua infraestrutura.',
     highlights: [
-      'Container Docker isolado e otimizado',
-      'Suíte E2E em Playwright de alta velocidade',
-      'Dashboard Allure configurado out-of-the-box',
+      'Fluxos críticos automatizados de ponta a ponta',
+      'Relatório visual com evidências de cada execução',
+      'Roda local, em servidor próprio ou no seu pipeline',
     ],
-    featured: true,
+    featured: false,
     icon: 'cube',
   },
   {
-    tag: 'Parceria Contínua',
+    tag: 'Parceria contínua',
     title: 'QAaaS Mensal',
     description:
-      'Manutenção contínua dos scripts, atualizações do container e testes rigorosos a cada novo deploy da sua equipe.',
+      'Seu time de QA sob demanda: mantemos a automação, testamos o que é novo e reportamos a cada release. Começa após o Setup.',
     highlights: [
-      'Evolução contínua da cobertura E2E',
-      'Zero flakiness e manutenção de seletores',
-      'Acompanhamento direto a cada novo deploy',
+      'Manutenção dos fluxos críticos automatizados',
+      'Novos fluxos e testes exploratórios todo mês',
+      'Triagem de falhas em até 2 dias úteis',
+      'Relatório mensal e call de acompanhamento quinzenal',
     ],
-    featured: false,
+    featured: true,
     icon: 'sync',
   },
+]
+
+// Seção: Raio-X gratuito
+const raioXItems = [
+  '2 horas de teste exploratório em 1 fluxo público do seu produto',
+  'Resumo de 1 página com bugs, evidências e riscos',
+  'Entrega em até 48 horas, sem acesso a nada interno',
 ]
 
 const copyEmail = async () => {
@@ -333,26 +394,26 @@ const vReveal = {
                   ></span>
                   <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
                 </span>
-                <span>Engenharia de Qualidade B2B • Docker + Playwright</span>
+                <span>QA as a Service para software houses, SaaS e e-commerce</span>
               </div>
 
-              <!-- Headline (H1) Exata -->
+              <!-- Headline (H1) -->
               <h1
                 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-100 leading-[1.12] mb-6"
               >
-                Quality Assurance as a Service
+                Seus fluxos críticos testados
                 <span
-                  class="block sm:inline bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-500 bg-clip-text text-transparent"
+                  class="block bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-500 bg-clip-text text-transparent"
                 >
-                  (QAaaS)
+                  a cada release.
                 </span>
               </h1>
 
-              <!-- Subheadline Exata -->
+              <!-- Subheadline -->
               <p
                 class="text-lg sm:text-xl text-slate-400 leading-relaxed max-w-2xl mb-9 font-normal"
               >
-                Automação de testes E2E de alta performance empacotada em Docker. Escale suas entregas com segurança e elimine os custos abusivos de cloud runners.
+                Sem contratar QA CLT. Automatizamos o que dá dinheiro no seu produto (login, checkout, pagamento, agendamento) e entregamos relatórios que o time e o PO entendem, para o bug aparecer antes do cliente.
               </p>
 
               <!-- Botão CTA Principal + Âncora Secundária -->
@@ -389,39 +450,39 @@ const vReveal = {
                 </a>
 
                 <a
-                  href="#caixa-preta"
+                  href="#raio-x"
                   class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl text-base font-semibold text-slate-200 bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-400/50 hover:text-cyan-400 transition-all duration-300 ease-in-out"
                 >
-                  <span>Conhecer A Caixa Preta</span>
+                  <span>Raio-X gratuito de 1 fluxo</span>
                 </a>
               </div>
 
-              <!-- Métricas de Autoridade / Confiança -->
+              <!-- Benefícios em destaque -->
               <div
-                class="mt-12 pt-8 border-t border-slate-800/80 grid grid-cols-3 gap-4 sm:gap-8 max-w-lg"
+                class="mt-12 pt-8 border-t border-slate-800/80 grid grid-cols-3 gap-4 sm:gap-8 max-w-xl"
               >
                 <div>
                   <p class="text-2xl sm:text-3xl font-extrabold text-cyan-400 font-mono">
-                    0$
+                    Antes
                   </p>
                   <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                    Custo de Cloud Runners
+                    do cliente encontrar o bug
                   </p>
                 </div>
                 <div>
                   <p class="text-2xl sm:text-3xl font-extrabold text-slate-100 font-mono">
-                    100%
+                    0 CLT
                   </p>
                   <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                     Containerizado em Docker
+                    QA sob demanda, sem contratação
                   </p>
                 </div>
                 <div>
                   <p class="text-2xl sm:text-3xl font-extrabold text-blue-400 font-mono">
-                    E2E
+                    R$ 0
                   </p>
                   <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                    Playwright + Allure
+                    em minutos extras de CI
                   </p>
                 </div>
               </div>
@@ -447,57 +508,60 @@ const vReveal = {
                     <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
                   </div>
                   <span class="text-xs font-mono text-slate-400">
-                    docker — nexqa/blackbox-e2e:latest
+                    nexqa — regressão dos fluxos críticos
                   </span>
                   <span
                     class="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 rounded"
                   >
-                    ON-PREMISE
+                    Release 2.4
                   </span>
                 </div>
 
-                <!-- Corpo do Terminal -->
+                <!-- Corpo do Terminal (exemplo ilustrativo) -->
                 <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm space-y-3.5 leading-relaxed">
                   <div class="flex items-center gap-2 text-slate-300">
                     <span class="text-cyan-400 font-bold">$</span>
-                    <span>docker run --rm -v ./reports:/allure nexqa/blackbox</span>
+                    <span>nexqa run --fluxos criticos</span>
                   </div>
 
                   <div class="text-slate-400 space-y-1.5 pl-3 border-l-2 border-slate-800">
                     <p class="text-cyan-300/90">
-                      ▸ Iniciando container isolado NexQA...
-                    </p>
-                    <p>▸ Playwright Workers: <span class="text-slate-200">8 parallel</span></p>
-                    <p class="text-emerald-400">
-                      ✓ [Checkout &amp; PIX] Fluxo Crítico Validado (1.4s)
+                      ▸ Testando como um usuário real...
                     </p>
                     <p class="text-emerald-400">
-                      ✓ [Auth &amp; MFA] Sessão e Token JWT Seguros (0.9s)
+                      ✓ Login e cadastro
                     </p>
                     <p class="text-emerald-400">
-                      ✓ [API &amp; Webhooks] Contrato de Dados Íntegro (0.6s)
+                      ✓ Busca e carrinho
+                    </p>
+                    <p class="text-emerald-400">
+                      ✓ Checkout com PIX
+                    </p>
+                    <p class="text-rose-400">
+                      ✗ Checkout com cupom: total cobrado incorreto
                     </p>
                   </div>
 
-                  <!-- Resumo de Execução & Economia -->
+                  <!-- Resumo da execução -->
                   <div
                     class="mt-4 p-3.5 rounded-xl bg-slate-900/90 border border-slate-800/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div>
                       <span class="text-[11px] uppercase tracking-wider text-slate-400 block">
-                        Allure Report Gerado
+                        Relatório gerado
                       </span>
-                      <span class="text-emerald-400 font-semibold">
-                        148 passed (100%) • 0 flaky
+                      <span class="text-slate-200 font-semibold">
+                        <span class="text-emerald-400">47 ok</span> •
+                        <span class="text-rose-400">1 falha crítica</span>
                       </span>
                     </div>
                     <div
-                      class="px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-400/30 text-right"
+                      class="px-3 py-1.5 rounded-lg bg-rose-500/10 border border-rose-400/30 text-right"
                     >
-                      <span class="text-[10px] uppercase tracking-wider text-cyan-300 block">
-                        Cloud CI Billing
+                      <span class="text-[10px] uppercase tracking-wider text-rose-300 block">
+                        Deploy
                       </span>
-                      <span class="text-cyan-400 font-bold text-sm">$0.00 / mês</span>
+                      <span class="text-rose-300 font-bold text-sm">Bloqueado a tempo</span>
                     </div>
                   </div>
                 </div>
@@ -508,7 +572,62 @@ const vReveal = {
       </section>
 
       <!-- ==========================================
-           SEÇÃO 2: O DIFERENCIAL (A CAIXA PRETA)
+           SEÇÃO 2: PARA QUEM É (ICP)
+      =========================================== -->
+      <section id="para-quem" class="relative py-20 md:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl mx-auto text-center mb-16" v-reveal>
+            <span
+              class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-cyan-500/10 text-cyan-400 border border-cyan-500/25 mb-4"
+            >
+              Para quem é
+            </span>
+            <h2
+              class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-100 tracking-tight mb-6"
+            >
+              Para times que entregam rápido
+              <span
+                class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent"
+              >
+                e não podem errar
+              </span>
+            </h2>
+            <p class="text-lg sm:text-xl text-slate-400 leading-relaxed">
+              Se ainda é o dev quem testa o próprio código, ou o cliente quem encontra o bug, a NexQA foi feita para você.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div
+              v-for="(audience, index) in audiences"
+              :key="audience.title"
+              v-reveal="{ delay: index * 120 }"
+              class="group relative rounded-2xl bg-slate-900/80 border border-slate-800 p-8 hover:border-cyan-400/50 hover:bg-slate-800/50 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-cyan-500/10 transition-all duration-300 ease-in-out"
+            >
+              <h3
+                class="text-xl font-bold text-slate-100 mb-5 group-hover:text-cyan-400 transition-colors duration-300"
+              >
+                {{ audience.title }}
+              </h3>
+              <p class="text-xs uppercase tracking-wider text-rose-300/90 font-semibold mb-1.5">
+                A dor
+              </p>
+              <p class="text-slate-400 leading-relaxed text-base mb-5">
+                {{ audience.pain }}
+              </p>
+              <p class="text-xs uppercase tracking-wider text-cyan-400 font-semibold mb-1.5">
+                Com a NexQA
+              </p>
+              <p class="text-slate-200 leading-relaxed text-base">
+                {{ audience.gain }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           SEÇÃO 3: COMO FUNCIONA (A CAIXA PRETA)
       =========================================== -->
       <section
         id="caixa-preta"
@@ -520,7 +639,7 @@ const vReveal = {
             <span
               class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-cyan-500/10 text-cyan-400 border border-cyan-500/25 mb-4"
             >
-              Engenharia Proprietária
+              Como funciona
             </span>
             <h2
               class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-100 tracking-tight mb-6"
@@ -529,11 +648,11 @@ const vReveal = {
               <span
                 class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent"
               >
-                Zero Cloud Cost
+                qualidade pronta para usar
               </span>
             </h2>
             <p class="text-lg sm:text-xl text-slate-400 leading-relaxed">
-              Nós não apenas escrevemos scripts. Mapeamos seus fluxos críticos e construímos a automação em Playwright, encapsulada em um container Docker.
+              Não entregamos scripts soltos. Entregamos seus fluxos críticos protegidos, um relatório claro a cada execução e um time que cuida de tudo isso com você.
             </p>
           </div>
 
@@ -607,7 +726,7 @@ const vReveal = {
               <h3
                 class="text-xl font-bold text-slate-100 mb-3 group-hover:text-cyan-400 transition-colors duration-300"
               >
-                {{ feature.title }}:
+                {{ feature.title }}
               </h3>
               <p class="text-slate-400 leading-relaxed text-base">
                 {{ feature.description }}
@@ -615,7 +734,21 @@ const vReveal = {
             </div>
           </div>
 
-          <!-- Fluxo Arquitetural Resumido -->
+          <!-- Jornada em 3 etapas -->
+          <ol class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <li
+              v-for="(step, index) in steps"
+              :key="step.number"
+              v-reveal="{ delay: index * 120 }"
+              class="relative rounded-2xl border border-slate-800 bg-slate-900/60 p-6"
+            >
+              <span class="font-mono text-sm font-bold text-cyan-400">{{ step.number }}</span>
+              <h3 class="mt-2 text-lg font-bold text-slate-100">{{ step.title }}</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed">{{ step.description }}</p>
+            </li>
+          </ol>
+
+          <!-- Convite para demonstração -->
           <div
             v-reveal="{ delay: 250 }"
             class="mt-12 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900/95 to-slate-900 border border-slate-800 p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6"
@@ -632,10 +765,10 @@ const vReveal = {
               </div>
               <div>
                 <h4 class="text-base sm:text-lg font-bold text-slate-100">
-                  Plug &amp; Play na sua Infraestrutura
+                  Veja a Caixa Preta encontrando um bug em tempo real
                 </h4>
                 <p class="text-sm text-slate-400">
-                  Rode com um único comando em qualquer servidor local, VM corporativa ou runner próprio sem pagar pedágio por minuto.
+                  Uma demonstração de 20 minutos com uma loja de exemplo: os fluxos rodando, a falha detectada e o relatório que o seu time receberia.
                 </p>
               </div>
             </div>
@@ -665,7 +798,7 @@ const vReveal = {
       </section>
 
       <!-- ==========================================
-           SEÇÃO 3: NOSSOS SERVIÇOS (CARDS DE OFERTA)
+           SEÇÃO 4: NOSSOS SERVIÇOS (CARDS DE OFERTA)
       =========================================== -->
       <section id="servicos" class="relative py-20 md:py-28">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -679,15 +812,15 @@ const vReveal = {
             <h2
               class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-100 tracking-tight mb-4"
             >
-              Soluções sob medida para a sua
+              Do diagnóstico ao
               <span
                 class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent"
               >
-                Engenharia
+                QA contínuo
               </span>
             </h2>
             <p class="text-lg text-slate-400">
-              Da auditoria pontual à operação completa de QA as a Service com custo zero de nuvem.
+              Comece com um diagnóstico, implante a automação e conte com um time de QA sob demanda todo mês.
             </p>
           </div>
 
@@ -709,7 +842,7 @@ const vReveal = {
                 v-if="service.featured"
                 class="absolute -top-3.5 right-6 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 shadow-md"
               >
-                Mais Popular
+                Recomendado
               </div>
 
               <div>
@@ -845,7 +978,64 @@ const vReveal = {
       </section>
 
       <!-- ==========================================
-           SEÇÃO 4: SOBRE NÓS & CONTATO
+           SEÇÃO 5: RAIO-X GRATUITO (ISCA DE ENTRADA)
+      =========================================== -->
+      <section id="raio-x" class="relative pb-20 md:pb-28">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            v-reveal
+            class="rounded-3xl border-2 border-cyan-400/40 bg-gradient-to-br from-slate-900 to-slate-950 p-8 sm:p-12 shadow-xl shadow-cyan-500/10 grid grid-cols-1 lg:grid-cols-5 gap-8 items-center"
+          >
+            <div class="lg:col-span-3">
+              <span
+                class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-cyan-500/10 text-cyan-400 border border-cyan-500/25 mb-4"
+              >
+                Gratuito
+              </span>
+              <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight mb-4">
+                Raio-X de 1 fluxo crítico
+              </h2>
+              <p class="text-slate-400 text-lg leading-relaxed mb-6">
+                Escolha um fluxo público do seu produto (cadastro, login, checkout ou agendamento) e veja o que a gente encontra antes de qualquer proposta.
+              </p>
+              <ul class="space-y-3">
+                <li
+                  v-for="item in raioXItems"
+                  :key="item"
+                  class="flex items-start gap-2.5 text-sm text-slate-300"
+                >
+                  <svg
+                    class="w-5 h-5 text-cyan-400 shrink-0 mt-0.5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>{{ item }}</span>
+                </li>
+              </ul>
+            </div>
+            <div class="lg:col-span-2 flex flex-col gap-3">
+              <a
+                :href="raioXUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl text-base font-bold text-slate-950 bg-cyan-400 hover:bg-cyan-300 shadow-[0_0_25px_-5px_rgba(34,211,238,0.5)] hover:-translate-y-0.5 transition-all duration-300 ease-in-out"
+              >
+                Quero meu Raio-X gratuito
+              </a>
+              <p class="text-xs text-slate-500 text-center">
+                Vagas limitadas por semana. Sem compromisso.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           SEÇÃO 6: SOBRE NÓS & CONTATO
       =========================================== -->
       <section
         id="contato"
@@ -870,68 +1060,57 @@ const vReveal = {
                   Sobre Nós &amp; Contato
                 </span>
 
-                <!-- Título Exato -->
                 <h2
                   class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-100 tracking-tight"
                 >
-                  Liderança Técnica Global
+                  Um time de QA completo, sob demanda
                 </h2>
 
-                <!-- Texto Exato -->
                 <p class="text-lg sm:text-xl text-slate-300 leading-relaxed">
-                  Fundada por Eduardo Coutinho (Lead SDET) e Vinicius Coutinho (QA Ops), a NexQA eleva o padrão de qualidade de Fintechs, HealthTechs e E-commerces.
+                  A NexQA reúne liderança de qualidade, engenharia de automação e operação de testes. Cuidamos do produto, da automação e do dia a dia de QA para o seu time focar em entregar.
                 </p>
 
-                <!-- Cards dos Fundadores -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <!-- Papéis do time -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
                   <div
-                    class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/90 flex items-center gap-4 hover:border-cyan-400/40 transition-all duration-300 ease-in-out"
+                    class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/90 hover:border-cyan-400/40 transition-all duration-300 ease-in-out"
                   >
-                    <div
-                      class="w-11 h-11 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-500 text-slate-950 font-extrabold flex items-center justify-center text-sm shrink-0"
-                    >
-                      EC
-                    </div>
-                    <div>
-                      <p class="font-bold text-slate-100 text-sm">Eduardo Coutinho</p>
-                      <p class="text-xs text-cyan-400 font-mono">Co-Founder &amp; Lead SDET</p>
-                    </div>
+                    <p class="font-bold text-slate-100 text-sm">Produto &amp; Qualidade</p>
+                    <p class="text-xs text-slate-400 mt-1">Critérios de aceite, estratégia de testes e acompanhamento</p>
                   </div>
-
                   <div
-                    class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/90 flex items-center gap-4 hover:border-cyan-400/40 transition-all duration-300 ease-in-out"
+                    class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/90 hover:border-cyan-400/40 transition-all duration-300 ease-in-out"
                   >
-                    <div
-                      class="w-11 h-11 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 text-slate-950 font-extrabold flex items-center justify-center text-sm shrink-0"
-                    >
-                      VC
-                    </div>
-                    <div>
-                      <p class="font-bold text-slate-100 text-sm">Vinicius Coutinho</p>
-                      <p class="text-xs text-cyan-400 font-mono">Co-Founder &amp; QA Ops</p>
-                    </div>
+                    <p class="font-bold text-slate-100 text-sm">Engenharia de Automação</p>
+                    <p class="text-xs text-slate-400 mt-1">Arquitetura da Caixa Preta e testes E2E</p>
+                  </div>
+                  <div
+                    class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/90 hover:border-cyan-400/40 transition-all duration-300 ease-in-out"
+                  >
+                    <p class="font-bold text-slate-100 text-sm">QA Ops</p>
+                    <p class="text-xs text-slate-400 mt-1">Testes exploratórios, triagem e documentação</p>
                   </div>
                 </div>
 
-                <!-- Verticais Atendidas -->
+                <!-- Perfis atendidos -->
                 <div class="flex flex-wrap items-center gap-2.5 pt-2">
                   <span class="text-xs uppercase tracking-wider text-slate-400 mr-1">
-                    Especialistas em:
+                    Atendemos:
                   </span>
                   <span
                     class="px-3 py-1 rounded-full text-xs font-medium bg-slate-800/90 text-slate-200 border border-slate-700"
                   >
-                    Fintechs
+                    Software Houses
                   </span>
                   <span
                     class="px-3 py-1 rounded-full text-xs font-medium bg-slate-800/90 text-slate-200 border border-slate-700"
                   >
-                    HealthTechs
+                    Startups SaaS B2B
                   </span>
                   <span
                     class="px-3 py-1 rounded-full text-xs font-medium bg-slate-800/90 text-slate-200 border border-slate-700"
                   >
-                    E-commerces
+                    E-commerce, Agendamento e Delivery
                   </span>
                 </div>
               </div>
@@ -943,10 +1122,10 @@ const vReveal = {
                 >
                   <div>
                     <h3 class="text-xl font-bold text-slate-100 mb-1">
-                      Pronto para escalar sua qualidade?
+                      Qual fluxo mais dói quando quebra?
                     </h3>
                     <p class="text-sm text-slate-400">
-                      Converse diretamente com nossos engenheiros especialistas.
+                      Conte para a gente e marcamos 20 minutos para entender o seu cenário.
                     </p>
                   </div>
 
